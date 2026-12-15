@@ -1,0 +1,79 @@
+---
+title: "Student Performance Analysis"
+author: "BDA400 Student"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+---
+
+# Project purpose
+
+This report demonstrates how R can organize and summarize a small, fictional
+student-performance dataset. The data are generated for practice and do not
+represent real students.
+
+# Inputs and outputs
+
+- **Inputs:** synthetic study hours, attendance percentages, and assessment scores.
+- **Outputs:** a CSV dataset, a descriptive summary table, and a scatterplot.
+- **Tools:** base R and R Markdown.
+
+# Reproducible analysis
+
+The following code creates the same synthetic dataset whenever the report is
+knitted because a random seed is set.
+
+```{r create-data}
+set.seed(400)
+student_data <- data.frame(
+  student_id = sprintf("S%03d", 1:30),
+  study_hours = round(runif(30, 1, 15), 1),
+  attendance_pct = round(runif(30, 60, 100), 1),
+  score = round(runif(30, 45, 98), 1)
+)
+student_data$pass_status <- ifelse(student_data$score >= 60,
+                                   "Pass", "Needs support")
+head(student_data)
+```
+
+# Descriptive summary
+
+```{r summary}
+summary_table <- data.frame(
+  Measure = c("Number of students", "Average score",
+              "Average study hours", "Average attendance (%)",
+              "Pass rate (%)"),
+  Value = c(
+    nrow(student_data),
+    round(mean(student_data$score), 2),
+    round(mean(student_data$study_hours), 2),
+    round(mean(student_data$attendance_pct), 2),
+    round(mean(student_data$pass_status == "Pass") * 100, 2)
+  )
+)
+knitr::kable(summary_table, caption = "Summary of synthetic student data")
+```
+
+# Visualization
+
+```{r scatterplot, fig.width=7, fig.height=5}
+plot(student_data$study_hours, student_data$score,
+     main = "Study Hours and Student Scores",
+     xlab = "Study hours", ylab = "Score", pch = 19)
+abline(lm(score ~ study_hours, data = student_data), lwd = 2)
+```
+
+# Interpretation and limitations
+
+The table and plot are descriptive demonstrations. A visible association does
+not prove that studying caused a change in scores. The dataset is randomly
+generated, small, and fictional, so it must not be used to make claims about
+actual students or a real institution.
+
+# Reproducibility note
+
+The report uses a fixed random seed so that the same example data are produced
+when it is run again. Review the code and verify the knitted output before
+submission.
