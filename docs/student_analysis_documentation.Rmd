@@ -77,3 +77,7 @@ actual students or a real institution.
 The report uses a fixed random seed so that the same example data are produced
 when it is run again. Review the code and verify the knitted output before
 submission.
+
+# AI Assistance Declaration
+
+I used ChatGPT (GPT-6) to help organize the report and improve the explanatory wording. I reviewed the suggested material and am responsible for checking the code, calculations, and final output. The data used in this project are synthetic.
