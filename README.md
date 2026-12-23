@@ -4,7 +4,7 @@ Project: Markdown Buddy – Student Performance Analysis
 Project overview
 This practice project demonstrates how to document a small R analysis using Markdown and R Markdown. It uses entirely synthetic student records; no real student information is included.
 Project structure
-`scripts/student_analysis.R` — creates synthetic data, calculates descriptive summaries, and saves a plot and summary CSV.
+student_analysis.R — creates synthetic data, calculates descriptive summaries, and saves a plot and summary CSV.
 `docs/student_analysis_documentation.Rmd` — a self-contained report with code, a summary table, and a visualization.
 `data/` — generated CSV data will be saved here after running the script.
 `output/` — generated plot and summary table will be saved here.
@@ -15,7 +15,7 @@ For knitting the report: `rmarkdown` and `knitr` packages
 How to run the script
 Download and unzip the project folder.
 Open the folder as an RStudio Project, or set it as the working directory.
-Open `scripts/student_analysis.R`.
+Open student_analysis.R.
 Click Source in RStudio. The script creates the synthetic dataset and output files.
 How to create the report
 In RStudio, install the report packages once by running:
